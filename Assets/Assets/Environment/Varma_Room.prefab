@@ -3254,10 +3254,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startPanel: {fileID: 1696614670818035068}
-  homePanel: {fileID: 1286105730717119106}
-  patuPanel: {fileID: 6889880921240205942}
-  viewDetailPanel: {fileID: 5585516632966121718}
-  rightDataCanvas: {fileID: 0}
+  uiActivePanel: {fileID: 0}
+  paduVarmamButton: {fileID: 0}
+  thoduVarmamButton: {fileID: 0}
+  topBarCanvas: {fileID: 0}
+  triggerZoneController: {fileID: 0}
 --- !u!1 &3459269479832540733
 GameObject:
   m_ObjectHideFlags: 0
@@ -7544,6 +7545,12 @@ MonoBehaviour:
   - {fileID: 0}
   varmamNameText: {fileID: 2609415507014516268}
   layerController: {fileID: 0}
+  uiFlowController: {fileID: 0}
+  viewButtonObject: {fileID: 0}
+  pointButtonImages: []
+  layerButtonImages: []
+  unselectedButtonSprite: {fileID: 0}
+  activeSelectedSprite: {fileID: 0}
 --- !u!1 &7074773930418829102
 GameObject:
   m_ObjectHideFlags: 0

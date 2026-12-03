@@ -16,4 +16,11 @@ public class VarmaPointData : ScriptableObject
 
     [Header("Audio Guide")]
     public AudioClip descriptionAudio;
+
+    // --- NEW TAMIL FIELDS (ADD BELOW EXISTING FIELDS) ---
+    [Header("Tamil Content (Optional)")]
+    public string pointNameTamil;
+    [TextArea] public string locationTamil;
+    [TextArea(4, 10)] public string descriptionTamil;
+    public AudioClip descriptionAudioTamil;
 }
