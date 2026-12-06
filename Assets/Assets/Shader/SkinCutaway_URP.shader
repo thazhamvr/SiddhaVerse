@@ -1,33 +1,43 @@
-Shader "SiddhaVerse/URP_SkinCutaway"
+Shader "Custom/SkinCutaway_URP"
 {
     Properties
     {
-        _BaseMap ("Base Texture", 2D) = "white" {}
-        _BaseColor ("Base Color", Color) = (1, 1, 1, 1)
-        _BumpMap ("Normal Map", 2D) = "bump" {}
-        _Smoothness ("Smoothness", Range(0, 1)) = 0.35
+        [MainTexture] _BaseMap ("Base Map", 2D) = "white" {}
+        [MainColor] _BaseColor ("Base Color", Color) = (1, 0.86, 0.78, 1)
+        _Smoothness ("Smoothness", Range(0.0, 1.0)) = 0.35
+        _AmbientBoost ("Ambient Brightness", Range(0.1, 1.5)) = 0.55
 
-        [Header(Cutaway Inspection Window)]
-        _CutoutEnabled ("Cutout Enabled", Float) = 0
+        [Header(Cutaway Window)]
         _CutoutCenter ("Cutout World Center", Vector) = (0, 0, 0, 0)
-        _CutoutRadius ("Cutout Radius (Meters)", Float) = 0.16
-        _RimColor ("Cut Edge Rim Color", Color) = (0.0, 0.85, 1.0, 1.0)
-        _RimWidth ("Cut Edge Rim Width", Float) = 0.008
+        _CutoutRadius ("Cutout Radius", Float) = 0.08
+        _CutoutFeather ("Cutout Edge Softness", Float) = 0.015
+        _CutoutEnabled ("Cutout Enabled (0 or 1)", Float) = 0
+        _RimColor ("Cutout Edge Glow Color", Color) = (0.15, 0.85, 1.0, 1.0)
     }
 
     SubShader
     {
-        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
+        Tags
+        {
+            "RenderType" = "Opaque"
+            "RenderPipeline" = "UniversalPipeline"
+            "Queue" = "Geometry"
+        }
 
         Pass
         {
             Name "ForwardLit"
-            Tags { "LightMode"="UniversalForward" }
-            Cull Off
+            Tags { "LightMode" = "UniversalForward" }
+            Cull Back
+            ZWrite On
 
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -36,14 +46,17 @@ Shader "SiddhaVerse/URP_SkinCutaway"
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
                 float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
             {
-                float4 positionHCS : SV_POSITION;
-                float3 positionWS  : TEXCOORD0;
-                float3 normalWS    : TEXCOORD1;
-                float2 uv          : TEXCOORD2;
+                float4 positionCS  : SV_POSITION;
+                float2 uv          : TEXCOORD0;
+                float3 positionWS  : TEXCOORD1;
+                float3 normalWS    : TEXCOORD2;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             TEXTURE2D(_BaseMap);
@@ -53,55 +66,77 @@ Shader "SiddhaVerse/URP_SkinCutaway"
                 float4 _BaseMap_ST;
                 half4 _BaseColor;
                 half _Smoothness;
-                float _CutoutEnabled;
+                half _AmbientBoost;
                 float4 _CutoutCenter;
                 float _CutoutRadius;
+                float _CutoutFeather;
+                float _CutoutEnabled;
                 half4 _RimColor;
-                float _RimWidth;
             CBUFFER_END
 
-            Varyings vert(Attributes IN)
+            Varyings vert(Attributes input)
             {
-                Varyings OUT;
-                VertexPositionInputs posInputs = GetVertexPositionInputs(IN.positionOS.xyz);
-                VertexNormalInputs normInputs = GetVertexNormalInputs(IN.normalOS);
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
 
-                OUT.positionHCS = posInputs.positionCS;
-                OUT.positionWS = posInputs.positionWS;
-                OUT.normalWS = normInputs.normalWS;
-                OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
-                return OUT;
+                VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS);
+
+                output.positionCS = posInputs.positionCS;
+                output.positionWS = posInputs.positionWS;
+                output.normalWS = normInputs.normalWS;
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                return output;
             }
 
-            half4 frag(Varyings IN) : SV_Target
+            half4 frag(Varyings input) : SV_Target
             {
-                float dist = distance(IN.positionWS, _CutoutCenter.xyz);
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
+                half rimFactor = 0.0h;
+
+                // Circular Cutaway Window around active Varmam point
                 if (_CutoutEnabled > 0.5)
                 {
-                    // Clip away skin inside the spherical window around the Varmam point
+                    float dist = distance(input.positionWS, _CutoutCenter.xyz);
                     clip(dist - _CutoutRadius);
+
+                    float edgeDist = dist - _CutoutRadius;
+                    rimFactor = 1.0h - saturate(edgeDist / max(_CutoutFeather, 0.0001));
                 }
 
-                half4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
+                half4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+                half3 albedo = texColor.rgb * _BaseColor.rgb;
 
+                float3 normalWS = normalize(input.normalWS);
+                float3 viewDirWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+
+                // Main directional light + soft wrap diffuse so skin never goes pitch-black
                 Light mainLight = GetMainLight();
-                float3 normal = normalize(IN.normalWS);
-                float NdotL = saturate(dot(normal, mainLight.direction));
-                half3 ambient = SampleSH(normal) * 0.45;
-                half3 lighting = ambient + mainLight.color * NdotL;
+                float NdotL = dot(normalWS, mainLight.direction);
+                float halfLambert = saturate(NdotL * 0.5 + 0.5);
+                half3 diffuse = mainLight.color * (halfLambert * 0.85h);
 
-                half3 finalColor = texColor.rgb * lighting;
+                // Ambient Spherical Harmonics + minimum hemisphere fill
+                half3 shAmbient = SampleSH(normalWS);
+                half3 ambient = max(shAmbient, half3(0.35, 0.32, 0.30)) * _AmbientBoost;
 
-                // Subtle cyan ring along the cut edge so the window boundary reads cleanly
-                if (_CutoutEnabled > 0.5 && dist < (_CutoutRadius + _RimWidth))
-                {
-                    finalColor = lerp(_RimColor.rgb, finalColor, (dist - _CutoutRadius) / _RimWidth);
-                }
+                // Subtle skin specular highlight
+                float3 halfVec = normalize(mainLight.direction + viewDirWS);
+                float NdotH = saturate(dot(normalWS, halfVec));
+                half specPower = lerp(8.0h, 64.0h, _Smoothness);
+                half3 specular = mainLight.color * pow(NdotH, specPower) * (_Smoothness * 0.35h);
 
-                return half4(finalColor, 1.0);
+                half3 finalColor = albedo * (diffuse + ambient) + specular;
+                finalColor = lerp(finalColor, _RimColor.rgb, rimFactor * 0.75h);
+
+                return half4(finalColor, 1.0h);
             }
             ENDHLSL
         }
     }
+    FallBack "Universal Render Pipeline/Lit"
 }

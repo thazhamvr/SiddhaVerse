@@ -21,6 +21,11 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
     [Header("Paṭu Varmam (12 Points) Setup")]
     public GameObject patuMarkersParent; // The Patu_Varmam parent in Hierarchy
     public List<PatuPointEntry> patuPoints = new List<PatuPointEntry>();
+    [Tooltip("If true, hides the other 11 points and shows ONLY the currently selected Varmam point on the body.")]
+    public bool showOnlyActiveMarker = true;
+    public float activeMarkerScale = 1.8f;
+    public Color activeMarkerColor = new Color(1f, 0.85f, 0.1f, 1f);
+    public Color inactiveMarkerColor = new Color(0.2f, 0.7f, 1f, 0.6f);
 
     [Header("TV Monitor — Paṭu Navigation UI")]
     public TextMeshProUGUI pointCounterText;    // e.g., "1/12"
@@ -44,10 +49,36 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
     private int currentIndex = 0;
     private bool inPatuSession = false;
 
+    void Awake()
+    {
+        // Auto-locate AudioSource on this GameObject if not assigned in Inspector
+        if (narrationAudioSource == null)
+        {
+            narrationAudioSource = GetComponent<AudioSource>();
+        }
+
+        if (narrationAudioSource != null)
+        {
+            narrationAudioSource.playOnAwake = false;
+            narrationAudioSource.spatialBlend = 0f; // 2D sound so headset hears it clearly at any distance
+            narrationAudioSource.volume = 1f;
+        }
+    }
+
     void Start()
     {
         ApplyLanguageToAllUI();
         ShowStartPanel();
+    }
+
+    void Update()
+    {
+        // Reset audio button label automatically when narration finishes playing
+        if (narrationAudioSource != null && !narrationAudioSource.isPlaying &&
+            audioBtnText != null && (audioBtnText.text == "Stop Audio" || audioBtnText.text == "நிறுத்து"))
+        {
+            UpdateAudioLabels(false);
+        }
     }
 
     // --- LANGUAGE SELECTION (Start_Panel & Patu_Points_Panel) ---
@@ -71,20 +102,17 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
 
     private void ApplyLanguageToAllUI()
     {
-        // 1. Update every LocalizedUIText across both TV Monitor and WorldSpace Canvas
         LocalizedUIText[] allLocalizedTexts = FindObjectsOfType<LocalizedUIText>(true);
         foreach (LocalizedUIText item in allLocalizedTexts)
         {
             item.ApplyLanguage(isTamil);
         }
 
-        // 2. Update dynamic Switch Language button label if not using LocalizedUIText
         if (switchLangBtnText != null)
         {
             switchLangBtnText.text = isTamil ? "English" : "தமிழ்";
         }
 
-        // 3. Refresh active Varmam point text & audio if currently inside Paṭu panel
         if (inPatuSession && patuPoints.Count > 0)
         {
             ShowCurrentPatuPoint(restartAudio: false);
@@ -128,8 +156,8 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         if (patuPointsPanel != null) patuPointsPanel.SetActive(true);
         if (worldSpaceBoardRoot != null) worldSpaceBoardRoot.SetActive(true);
 
-        // Show all 12 Paṭu Varmam markers inside the 3D anatomy model
-        SetAllPatuMarkersActive(true);
+        if (patuMarkersParent != null)
+            patuMarkersParent.SetActive(true);
 
         if (patuPoints.Count > 0)
         {
@@ -171,7 +199,6 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         VarmaPointData data = entry.data;
         int displayNum = currentIndex + 1;
 
-        // Resolve localized text with automatic fallback to English if Tamil field is empty
         string localizedName = (isTamil && !string.IsNullOrEmpty(data.pointNameTamil))
             ? data.pointNameTamil : data.pointName;
 
@@ -201,15 +228,43 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         if (boardAnatomyImage != null && data.anatomyImage != null)
             boardAnatomyImage.sprite = data.anatomyImage;
 
-        // 3. Highlight active 3D marker (enlarge active marker slightly while keeping all 12 visible)
+        // 3. Ensure Patu_Varmam parent is active, then show/highlight ONLY the selected point
+        if (patuMarkersParent != null && !patuMarkersParent.activeSelf)
+            patuMarkersParent.SetActive(true);
+
         for (int i = 0; i < patuPoints.Count; i++)
         {
-            if (patuPoints[i].marker3D != null)
+            GameObject marker = patuPoints[i].marker3D;
+            if (marker == null) continue;
+
+            bool isSelected = (i == currentIndex);
+
+            if (showOnlyActiveMarker)
             {
-                patuPoints[i].marker3D.SetActive(true);
-                patuPoints[i].marker3D.transform.localScale = (i == currentIndex)
-                    ? Vector3.one * 1.5f
-                    : Vector3.one;
+                marker.SetActive(isSelected);
+            }
+            else
+            {
+                marker.SetActive(true);
+            }
+
+            marker.transform.localScale = isSelected
+                ? Vector3.one * activeMarkerScale
+                : Vector3.one;
+
+            Renderer rend = marker.GetComponentInChildren<Renderer>(true);
+            if (rend != null && rend.material != null)
+            {
+                Color targetColor = isSelected ? activeMarkerColor : inactiveMarkerColor;
+                if (rend.material.HasProperty("_BaseColor"))
+                    rend.material.SetColor("_BaseColor", targetColor);
+                if (rend.material.HasProperty("_Color"))
+                    rend.material.SetColor("_Color", targetColor);
+                if (rend.material.HasProperty("_EmissionColor"))
+                {
+                    rend.material.EnableKeyword("_EMISSION");
+                    rend.material.SetColor("_EmissionColor", targetColor * (isSelected ? 1.5f : 0.2f));
+                }
             }
         }
 
@@ -229,7 +284,16 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
     // --- AUDIO CONTROLS ---
     public void ToggleAudio()
     {
-        if (narrationAudioSource == null || patuPoints.Count == 0) return;
+        if (narrationAudioSource == null)
+            narrationAudioSource = GetComponent<AudioSource>();
+
+        if (narrationAudioSource == null)
+        {
+            Debug.LogWarning("[VarmamTrainerSessionV2] No AudioSource found on Center_Monitor!");
+            return;
+        }
+
+        if (patuPoints.Count == 0) return;
 
         if (narrationAudioSource.isPlaying)
         {
@@ -241,13 +305,20 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         if (data == null) return;
 
         AudioClip clipToPlay = (isTamil && data.descriptionAudioTamil != null)
-            ? data.descriptionAudioTamil : data.descriptionAudio;
+            ? data.descriptionAudioTamil
+            : data.descriptionAudio;
 
         if (clipToPlay != null)
         {
+            narrationAudioSource.spatialBlend = 0f;
+            narrationAudioSource.volume = 1f;
             narrationAudioSource.clip = clipToPlay;
             narrationAudioSource.Play();
             UpdateAudioLabels(true);
+        }
+        else
+        {
+            Debug.LogWarning($"[VarmamTrainerSessionV2] No AudioClip assigned on {data.name}");
         }
     }
 
