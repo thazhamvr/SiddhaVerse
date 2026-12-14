@@ -1,115 +1,127 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AnatomyCutawayLayerController : MonoBehaviour
 {
-    public enum LayerMode { Skin, MusclesAndNerves, Skeleton, AllThreeCutaway }
+    public enum LayerViewMode
+    {
+        AllThreeCutaway, // Skin & Muscle remain visible with a spherical cutaway window at the Varmam point
+        SkinOnly,        // Full Skin visible (no hole)
+        MuscleAndNerves, // Skin hidden; Muscle & Nerves visible (with optional cutaway window)
+        SkeletonOnly     // Skin & Muscle hidden; Skeleton fully visible
+    }
 
-    [Header("3D Anatomy Layer Groups (100% Opaque Quality)")]
+    [Header("Anatomy Layer Root GameObjects")]
     public GameObject skinLayerObject;
-    public GameObject musclesAndNervesObject;
-    public GameObject skeletonObject;
+    public GameObject muscleAndNervesLayerObject;
+    public GameObject skeletonLayerObject;
 
-    [Header("Skin Cutaway Material & Settings")]
-    public Material skinCutawayMaterial;
-    [Range(0.05f, 0.40f)]
-    public float cutawayRadius = 0.16f;
+    [Header("Materials Using Custom/SkinCutaway_URP")]
+    [Tooltip("Assign both the Skin material and Muscle & Nerves material here (both must use Custom/SkinCutaway_URP).")]
+    public List<Material> cutawayMaterials = new List<Material>();
 
-    [Header("Optional VR Camera Near-Clip Adjustment")]
-    public Camera vrMainCamera;
-    public float normalNearClip = 0.15f;
-    public float inspectionNearClip = 0.05f;
+    [Header("Spherical Cutaway Settings")]
+    public float cutoutRadius = 0.09f;
+    public float cutoutFeather = 0.015f;
+    [Tooltip("If true, Muscle & Nerves mode also cuts a sphere around the Varmam point so deep points/bones show through.")]
+    public bool cutawayInMuscleMode = true;
 
-    private Transform currentFocusPoint;
-    private LayerMode currentMode = LayerMode.Skin;
+    private Transform activeTarget;
+    private LayerViewMode currentMode = LayerViewMode.AllThreeCutaway;
 
-    private static readonly int CutoutEnabledID = Shader.PropertyToID("_CutoutEnabled");
     private static readonly int CutoutCenterID = Shader.PropertyToID("_CutoutCenter");
     private static readonly int CutoutRadiusID = Shader.PropertyToID("_CutoutRadius");
+    private static readonly int CutoutFeatherID = Shader.PropertyToID("_CutoutFeather");
+    private static readonly int CutoutEnabledID = Shader.PropertyToID("_CutoutEnabled");
 
     void Start()
     {
-        SetSkinMode();
+        // Start in All Three mode with the spherical cutaway active
+        ShowAllThreeCutaway();
     }
 
     void Update()
     {
-        // Keep the cutaway window locked onto the active Varmam point
-        if (currentMode == LayerMode.AllThreeCutaway && skinCutawayMaterial != null && currentFocusPoint != null)
+        if (activeTarget == null) return;
+
+        Vector3 worldPos = activeTarget.position;
+        foreach (Material mat in cutawayMaterials)
         {
-            skinCutawayMaterial.SetVector(CutoutCenterID, currentFocusPoint.position);
+            if (mat == null) continue;
+            mat.SetVector(CutoutCenterID, new Vector4(worldPos.x, worldPos.y, worldPos.z, 1f));
+            mat.SetFloat(CutoutRadiusID, cutoutRadius);
+            mat.SetFloat(CutoutFeatherID, cutoutFeather);
         }
     }
 
-    // Called automatically whenever a Varmam point is selected or cycled with Next/Previous
-    public void SetActiveVarmamTarget(Transform pointTransform)
+    public void SetActiveVarmamTarget(Transform target)
     {
-        currentFocusPoint = pointTransform;
-
-        if (currentMode == LayerMode.AllThreeCutaway && skinCutawayMaterial != null && currentFocusPoint != null)
+        activeTarget = target;
+        if (activeTarget != null)
         {
-            skinCutawayMaterial.SetVector(CutoutCenterID, currentFocusPoint.position);
+            Vector3 worldPos = activeTarget.position;
+            foreach (Material mat in cutawayMaterials)
+            {
+                if (mat == null) continue;
+                mat.SetVector(CutoutCenterID, new Vector4(worldPos.x, worldPos.y, worldPos.z, 1f));
+            }
         }
     }
 
-    // --- 4 BOTTOM BUTTON METHODS ---
-
-    public void SetSkinMode()
+    // --- UI BUTTON METHODS ---
+    public void ShowSkinOnly()
     {
-        currentMode = LayerMode.Skin;
-        SetObjectsActive(skin: true, muscles: false, skeleton: false);
-        SetCutawayEnabled(false);
-        SetCameraNearClip(normalNearClip);
+        currentMode = LayerViewMode.SkinOnly;
+        SetLayerObjects(skin: true, muscle: false, skeleton: false);
+        SetCutawayActive(false);
     }
 
-    public void SetMusclesAndNervesMode()
+    public void ShowMuscleAndNerves()
     {
-        currentMode = LayerMode.MusclesAndNerves;
-        SetObjectsActive(skin: false, muscles: true, skeleton: false);
-        SetCutawayEnabled(false);
-        SetCameraNearClip(inspectionNearClip);
+        currentMode = LayerViewMode.MuscleAndNerves;
+        SetLayerObjects(skin: false, muscle: true, skeleton: true);
+        SetCutawayActive(cutawayInMuscleMode);
     }
 
-    public void SetSkeletonMode()
+    public void ShowSkeletonOnly()
     {
-        currentMode = LayerMode.Skeleton;
-        SetObjectsActive(skin: false, muscles: false, skeleton: true);
-        SetCutawayEnabled(false);
-        SetCameraNearClip(inspectionNearClip);
+        currentMode = LayerViewMode.SkeletonOnly;
+        SetLayerObjects(skin: false, muscle: false, skeleton: true);
+        SetCutawayActive(false);
     }
 
-    public void SetAllThreeCutawayMode()
+    public void ShowAllThreeCutaway()
     {
-        currentMode = LayerMode.AllThreeCutaway;
-        SetObjectsActive(skin: true, muscles: true, skeleton: true);
-        SetCutawayEnabled(true);
-        SetCameraNearClip(inspectionNearClip);
+        currentMode = LayerViewMode.AllThreeCutaway;
+        SetLayerObjects(skin: true, muscle: true, skeleton: true);
+        SetCutawayActive(true);
     }
 
-    private void SetObjectsActive(bool skin, bool muscles, bool skeleton)
+    private void SetLayerObjects(bool skin, bool muscle, bool skeleton)
     {
         if (skinLayerObject != null) skinLayerObject.SetActive(skin);
-        if (musclesAndNervesObject != null) musclesAndNervesObject.SetActive(muscles);
-        if (skeletonObject != null) skeletonObject.SetActive(skeleton);
+        if (muscleAndNervesLayerObject != null) muscleAndNervesLayerObject.SetActive(muscle);
+        if (skeletonLayerObject != null) skeletonLayerObject.SetActive(skeleton);
     }
 
-    private void SetCutawayEnabled(bool enabled)
+    private void SetCutawayActive(bool enabled)
     {
-        if (skinCutawayMaterial == null) return;
-
-        skinCutawayMaterial.SetFloat(CutoutEnabledID, enabled ? 1f : 0f);
-        skinCutawayMaterial.SetFloat(CutoutRadiusID, cutawayRadius);
-
-        if (enabled && currentFocusPoint != null)
+        float flag = (enabled && activeTarget != null) ? 1f : 0f;
+        foreach (Material mat in cutawayMaterials)
         {
-            skinCutawayMaterial.SetVector(CutoutCenterID, currentFocusPoint.position);
+            if (mat == null) continue;
+            mat.SetFloat(CutoutEnabledID, flag);
+            mat.SetFloat(CutoutRadiusID, cutoutRadius);
+            mat.SetFloat(CutoutFeatherID, cutoutFeather);
         }
     }
 
-    private void SetCameraNearClip(float clipValue)
+    void OnDisable()
     {
-        if (vrMainCamera != null)
+        // Reset material cutout in Editor when exiting Play Mode
+        foreach (Material mat in cutawayMaterials)
         {
-            vrMainCamera.nearClipPlane = clipValue;
+            if (mat != null) mat.SetFloat(CutoutEnabledID, 0f);
         }
     }
 }

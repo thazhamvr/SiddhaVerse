@@ -111,7 +111,7 @@ Material:
     - _Cutoff: 0.5
     - _CutoutEnabled: 0
     - _CutoutFeather: 0.015
-    - _CutoutRadius: 0.16
+    - _CutoutRadius: 0.09
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -139,7 +139,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 0.98679245, b: 0.98679245, a: 1}
     - _Color: {r: 1, g: 0.9867924, b: 0.9867924, a: 1}
-    - _CutoutCenter: {r: -0.5086, g: 1.0911, b: -1.5409, a: 0}
+    - _CutoutCenter: {r: -0.0277, g: 0.934, b: -0.0157, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _RimColor: {r: 0, g: 0.85, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
