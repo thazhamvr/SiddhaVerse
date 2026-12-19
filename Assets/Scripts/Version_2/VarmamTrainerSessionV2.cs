@@ -33,9 +33,21 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
     public TextMeshProUGUI switchLangBtnText;   // Text inside Btn_Language
     public TextMeshProUGUI audioBtnText;        // Text inside Btn_Audio
 
+    [Header("TV Monitor — Scrollable Regional Anatomy & Signs")]
+    public ScrollRect tvAnatomyScrollRect;
+    public TextMeshProUGUI tvHeadingAnatomy;
+    public TextMeshProUGUI tvBodyAnatomy;
+    public TextMeshProUGUI tvHeadingManifestations;
+    public TextMeshProUGUI tvBodyManifestations;
+    public GameObject tvHeadingComplicationsObj;
+    public TextMeshProUGUI tvHeadingComplications;
+    public GameObject tvBodyComplicationsObj;
+    public TextMeshProUGUI tvBodyComplications;
+
     [Header("Read-Only WorldSpace Display Board")]
     public GameObject worldSpaceBoardRoot;
     public TextMeshProUGUI boardTitleText;        // e.g., "1. Tilarta Varmam"
+    public TextMeshProUGUI boardSubtitleText;     // Optional metadata line below title
     public TextMeshProUGUI boardDescriptionText;  // Description text
     public TextMeshProUGUI boardLocationText;     // Location text
     public TextMeshProUGUI boardAudioStatusText;  // Audio status label
@@ -202,6 +214,9 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         string localizedName = (isTamil && !string.IsNullOrEmpty(data.pointNameTamil))
             ? data.pointNameTamil : data.pointName;
 
+        string localizedSubtitle = (isTamil && !string.IsNullOrEmpty(data.subtitleTamil))
+            ? data.subtitleTamil : data.subtitleEnglish;
+
         string localizedDesc = (isTamil && !string.IsNullOrEmpty(data.descriptionTamil))
             ? data.descriptionTamil : data.description;
 
@@ -219,6 +234,9 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         if (boardTitleText != null)
             boardTitleText.text = $"{displayNum}. {localizedName}";
 
+        if (boardSubtitleText != null)
+            boardSubtitleText.text = localizedSubtitle;
+
         if (boardDescriptionText != null)
             boardDescriptionText.text = localizedDesc;
 
@@ -228,7 +246,39 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
         if (boardAnatomyImage != null && data.anatomyImage != null)
             boardAnatomyImage.sprite = data.anatomyImage;
 
-        // 3. Ensure Patu_Varmam parent is active, then show/highlight ONLY the selected point
+        // 3. Update TV Monitor — Scrollable Regional Anatomy & Signs
+        if (tvHeadingAnatomy != null)
+            tvHeadingAnatomy.text = isTamil ? "உடற்கூறியல்:" : "Regional Anatomy:";
+        if (tvBodyAnatomy != null)
+            tvBodyAnatomy.text = isTamil ? data.regionalAnatomyTamil : data.regionalAnatomyEnglish;
+
+        if (tvHeadingManifestations != null)
+            tvHeadingManifestations.text = isTamil ? "குறிகுணங்கள்:" : "Clinical Manifestations:";
+        if (tvBodyManifestations != null)
+            tvBodyManifestations.text = isTamil ? data.clinicalManifestationsTamil : data.clinicalManifestationsEnglish;
+
+        // Auto-hide Complications heading & body when empty
+        string complications = isTamil ? data.complicationsTamil : data.complicationsEnglish;
+        bool hasComplications = !string.IsNullOrWhiteSpace(complications);
+
+        if (tvHeadingComplicationsObj != null) tvHeadingComplicationsObj.SetActive(hasComplications);
+        if (tvBodyComplicationsObj != null) tvBodyComplicationsObj.SetActive(hasComplications);
+        if (hasComplications)
+        {
+            if (tvHeadingComplications != null)
+                tvHeadingComplications.text = isTamil ? "பின்சிக்கல்கள்:" : "Complications:";
+            if (tvBodyComplications != null)
+                tvBodyComplications.text = complications;
+        }
+
+        // Reset ScrollRect back to the top when switching points
+        if (tvAnatomyScrollRect != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            tvAnatomyScrollRect.verticalNormalizedPosition = 1f;
+        }
+
+        // 4. Ensure Patu_Varmam parent is active, then show/highlight ONLY the selected point
         if (patuMarkersParent != null && !patuMarkersParent.activeSelf)
             patuMarkersParent.SetActive(true);
 
@@ -268,13 +318,13 @@ public class VarmamTrainerSessionV2 : MonoBehaviour
             }
         }
 
-        // 4. Center the Skin Cutaway Window onto the selected 3D marker
+        // 5. Center the Skin Cutaway Window onto the selected 3D marker
         if (cutawayLayerController != null && entry.marker3D != null)
         {
             cutawayLayerController.SetActiveVarmamTarget(entry.marker3D.transform);
         }
 
-        // 5. Handle Audio Clip
+        // 6. Handle Audio Clip
         if (restartAudio)
         {
             StopAudio();
