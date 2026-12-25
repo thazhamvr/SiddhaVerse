@@ -12,13 +12,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa7232163a1745a4aa1300c15e2f57ab, type: 3}
   m_Name: "4_Pi\u1E6Dari Varmam"
   m_EditorClassIdentifier: 
-  pointName: "Pi\u1E6Dari Varmam "
-  location: Junction of posterior aspect of neck and head, over External occipital
-    protuberance.
-  description: "N\u0101kki\u1E5Fku cuvaiyai u\u1E47arttum (Enhances the sense of
-    taste), M\u016Bkki\u1E5Fku ma\u1E47attai u\u1E47arttum (Improves the sense of
-    smell), N\u0101kki\u1E5Fkup p\u0113sum \u0101\u1E5F\u1E5Falai tarum (supports
-    speech ability)."
-  anatomyImage: {fileID: 21300000, guid: 44ba689dcd6879646b8539cdfd96aab2, type: 3}
-  classification: 0
-  descriptionAudio: {fileID: 8300000, guid: 93f83c9782c9d764abbbce89e8cc70bb, type: 3}
+  pointNameEnglish: "04. Pi\u1E6Dari Varmam"
+  pointNameTamil: "04. \u0BAA\u0B9F\u0BB0\u0BBF \u0BB5\u0BB0\u0BCD\u0BAE\u0BAE"
+  subtitleEnglish: 
+  subtitleTamil: 
+  descriptionEnglish: " Etymology: The name \u201CPi\u1E6Dari varmam\u201D is derived\r\nfrom
+    the Tamil anatomical term \u2018Pi\u1E6Dari\u2019, referring to\r\nthe posterior
+    head and neck region.\r\nCritical Window (Avati): I\u1E37akkumu\u1E5Fai should
+    be\r\nperformed within 24 n\u0101\u1E3Bikai (9 hours and 36 minutes)."
+  descriptionTamil: " \u0BC6\u0BAA\u0BAF\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BBE\u0BB0\u0BA3\u0BAE\u0BCD:
+    \u0BA4\u0BC8\u0BB2\u0BAF\u0BA9\u0BCD \u0BAA\u0BA9\u0BCD\u0BAA\u0BC1\u0BB1\u0BA4\u0BCD\u0BA4\u0BB2\u0BC1\u0BB3\u0BCD\u0BB3\r\n\u0BAA\u0B9F\u0BB0\u0BBF\u0BAA\u0BCD
+    \u0BAA\u0B95\u0BC1\u0BA4\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0BC6\u0BA4\u0BBE\u0B9F\u0BB0\u0BCD\u0BAA\u0BC1\u0BC8\u0B9F\u0BAF\u0BA4\u0BBE\u0BB2\u0BCD
+    \u0BAA\u0B9F\u0BB0\u0BBF\r\n\u0BB5\u0BB0\u0BCD\u0BAE\u0BAE\u0BCD \u0B8E\u0BA9\u0BAA\u0BCD
+    \u0BC6\u0BAA\u0BAF\u0BB0\u0BCD \u0BC6\u0BAA\u0BB1\u0BCD\u0BB1\u0BA4\u0BC1.\r\n\u0B85\u0BB5\u0BA4:
+    24 \u0BA8\u0BBE\u0BB4\u0BBF\u0BC8\u0B95\u0B95\u0BCD\u0B95\u0BC1\u0BB3\u0BCD (9
+    \u0BAE\u0BA3\u0BBF 36 \u0BA8\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD)\r\n\u0B87\u0BB3\u0B95\u0BCD\u0B95\u0BC1
+    \u0BAE\u0BC1\u0BC8\u0BB1 \u0BC6\u0B9A\u0BAF\u0BCD\u0BAF \u0BC7\u0BB5\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD."
+  locationEnglish: ' Situated at the junction of the posterior
+
+    aspect of the
+    head and neck, in the region of a major
+
+    nerve.'
+  locationTamil: " \u0B87\u0BA4\u0BC1 \u0BAA\u0B9F\u0BB0\u0BBF \u0BAA\u0B95\u0BC1\u0BA4\u0BAF\u0BB2\u0BCD
+    \u0BC6\u0BAA\u0BB0\u0BC1 \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BB2\u0BCD\r\n\u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1."
+  regionalAnatomyEnglish: "\u2022 Bones: Occipital bone\r\n\u2022 Musculature: Levator
+    scapulae, Trapezius, Rectus\r\ncapitis, Semispinalis capitis, Longus capitis\r\n\u2022
+    Innervation: Branch of third occipital nerve, Greater\r\noccipital nerve\r\n\u2022
+    Vasculature: Branches of occipital artery and vein"
+  regionalAnatomyTamil: "\u2022 \u0B8E\u0BB2\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD:
+    \u0BAA\u0BA9\u0BCD\u0BAE\u0BA3\u0BCD\u0BC8\u0B9F \u0B8E\u0BB2\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1\r\n\u2022
+    \u0BA4\u0BC8\u0B9A\u0B95\u0BB3\u0BCD: \u0BC7\u0BA4\u0BBE\u0BB3\u0BCD\u0BAA\u0B9F\u0BCD\u0BC8\u0B9F
+    \u0B8E\u0BB2\u0BC1\u0BAE\u0BCD\u0BC8\u0BAA \u0B89\u0BAF\u0BB0\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0BAE\u0BCD\r\n\u0BA4\u0BC8\u0B9A,
+    \u0B9A\u0BB0\u0BBF\u0BB5\u0B95\u0BA4\u0BCD \u0BA4\u0BC8\u0B9A, \u0BA4\u0BC8\u0BB2
+    \u0BC7\u0BA8\u0BB0\u0BCD\u0BA4\u0BCD\u0BA4\u0BC8\u0B9A\u0B95\u0BB3\u0BCD,\r\n\u0BA4\u0BC8\u0BB2\u0BAF\u0BA9\u0BCD
+    \u0B85\u0BC8\u0BB0\u0BAE\u0BC1\u0BB3\u0BCD\u0BB3\u0BBF\u0BA4\u0BCD \u0BA4\u0BC8\u0B9A,
+    \u0BA4\u0BC8\u0BB2\u0BAF\u0BA9\u0BCD\r\n\u0BA8\u0BC0\u0BB3\u0BCD\u0BA4\u0BC8\u0B9A\r\n\u2022
+    \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD: \u0BAE\u0BC2\u0BA9\u0BCD\u0BB1\u0BBE\u0BB5\u0BA4\u0BC1
+    \u0BAA\u0BA9\u0BCD\u0BAE\u0BA3\u0BCD\u0BC8\u0B9F \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BA9\u0BCD\r\n\u0B95\u0BC8\u0BB3,
+    \u0BC6\u0BAA\u0BB0\u0BC1\u0BAE\u0BCD \u0BAA\u0BA9\u0BCD\u0BAE\u0BA3\u0BCD\u0BC8\u0B9F
+    \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1\r\n\u2022 \u0B87\u0BB0\u0BA4\u0BCD\u0BA4
+    \u0BA8\u0BBE\u0BB3\u0B99\u0BCD\u0B95\u0BB3\u0BCD: \u0BAA\u0BA9\u0BCD\u0BAE\u0BA3\u0BCD\u0BC8\u0B9F\u0BA4\u0BCD
+    \u0BA4\u0BAE\u0BA9\u0BBF \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD\r\n\u0B9A\u0BC8\u0BB0\u0BAF\u0BA9\u0BCD
+    \u0B95\u0BC8\u0BB3\u0B95\u0BB3"
+  clinicalManifestationsEnglish: " Weakness of the posterior\r\nneck region \u2022
+    Weakness of the upper and lower limbs"
+  clinicalManifestationsTamil: "\u0BAA\u0B9F\u0BB0\u0BBF \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD
+    \u0B95\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0BAA\u0BCD\r\n\u0BAA\u0B95\u0BC1\u0BA4\u0BAF\u0BB2\u0BCD
+    \u0BA4\u0BB3\u0BB0\u0BCD\u0B9A\u0BCD\u0B9A \u2022 \u0BC8\u0B95, \u0B95\u0BBE\u0BB2\u0BCD
+    \u0BA4\u0BB3\u0BB0\u0BCD\u0B9A\u0BCD\u0B9A"
+  complicationsEnglish: " Swelling in posterior head, neck,\r\nlimbs, joints, and
+    generalized body \u2022 Dizziness \u2022\r\nPricking headache \u2022 Abdominal
+    flatulence"
+  complicationsTamil: "\u0BAA\u0B9F\u0BB0\u0BBF, \u0BA4\u0BC8\u0BB2, \u0BC8\u0B95,
+    \u0B95\u0BBE\u0BB2\u0BCD, \u0B89\u0B9F\u0BB2\u0BCD\r\n\u0B9A\u0BA8\u0BCD\u0BA4\u0B95\u0BB3\u0BCD
+    \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B89\u0B9F\u0BB2\u0BCD \u0BAE\u0BC1\u0BB4\u0BC1\u0BB5\u0BA4\u0BC1\u0BAE\u0BCD
+    \u0BA8\u0BC0\u0BB0\u0BCD\u0B95\u0BCD\u0BC7\u0B95\u0BBE\u0BB0\u0BCD\u0BAA\u0BCD\u0BAA\u0BC1
+    \u2022\r\n\u0BA4\u0BC8\u0BB2\u0B9A\u0BCD\u0B9A\u0BC1\u0BB1\u0BCD\u0BB1\u0BB2\u0BCD
+    \u2022 \u0BA4\u0BC8\u0BB2\u0B95\u0BCD\u0B95\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1 \u2022
+    \u0BB5\u0BAF\u0BB1\u0BCD\u0BB1\u0BB2\u0BCD \u0BB5\u0BBE\u0BAF\u0BCD\u0BB5"
+  anatomyReferenceSprite: {fileID: 21300000, guid: 44ba689dcd6879646b8539cdfd96aab2, type: 3}
+  audioEnglish: {fileID: 8300000, guid: eaedb2294ae6d22419f965d8f971502e, type: 3}
+  audioTamil: {fileID: 8300000, guid: 50d88a3a9a4b0e64d9588db8473aa602, type: 3}

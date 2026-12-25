@@ -12,12 +12,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa7232163a1745a4aa1300c15e2f57ab, type: 3}
   m_Name: 6_Tummi Varmam
   m_EditorClassIdentifier: 
-  pointName: 'Tummi Varmam '
-  location: One finger breadth above suprasternal space (At the upper border of manubrium
-    of sternum between the sternal heads of sternocleidomastoid muscles).
-  description: " Nur\u0331aiy\u012Bralukku \u0101\u1E5F\u1E5Falai tarum (Supports
-    lung function), Cuv\u0101sak k\u014D\u1E37\u0101\u1E5Fuka\u1E37 t\u012Brum (helps
-    relieve respiratory difficulties)."
-  anatomyImage: {fileID: 21300000, guid: 5cf7b01d9bf6f3140a6ecb966cf2e740, type: 3}
-  classification: 0
-  descriptionAudio: {fileID: 8300000, guid: 7fa2af4483bac274aa0ac0b993c8c61f, type: 3}
+  pointNameEnglish: " 06. Tummik K\u0101lam"
+  pointNameTamil: "06. \u0BA4\u0BC1\u0BAE\u0BCD\u0BAE\u0BBF\u0B95\u0BCD \u0B95\u0BBE\u0BB2\u0BAE"
+  subtitleEnglish: 
+  subtitleTamil: 
+  descriptionEnglish: "Etymology: The name Tummik k\u0101lam is derived from\r\nthe
+    Tamil word \u2018tummal\u2019, meaning sneezing.\r\nTraditional Varmam literature
+    associates this point\r\nwith sneezing.\r\nCritical Window (Avati): Recovery
+    is described when\r\nI\u1E37akkumu\u1E5Fai is performed within 18 n\u0101\u1E3Bikai
+    (7 hours\r\nand 12 minutes)."
+  descriptionTamil: "\u0BC6\u0BAA\u0BAF\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BBE\u0BB0\u0BA3\u0BAE\u0BCD:
+    \u0BA4\u0BC1\u0BAE\u0BCD\u0BAE\u0BC8\u0BB2 \u0B8F\u0BB1\u0BCD\u0BAA\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0BAE\u0BCD\r\n\u0BB5\u0BB0\u0BCD\u0BAE\u0BAE\u0BBE\u0B95
+    \u0B95\u0BC1\u0BB1\u0BAA\u0BCD\u0BAA\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BB5\u0BA4\u0BBE\u0BB2\u0BCD
+    \u0BA4\u0BC1\u0BAE\u0BCD\u0BAE\u0BBF\u0B95\u0BCD \u0B95\u0BBE\u0BB2\u0BAE\u0BCD\r\n\u0B8E\u0BA9\u0BAA\u0BCD
+    \u0BC6\u0BAA\u0BAF\u0BB0\u0BCD \u0BC6\u0BAA\u0BB1\u0BCD\u0BB1\u0BA4\u0BC1.\r\n\u0B85\u0BB5\u0BA4:
+    18 \u0BA8\u0BBE\u0BB4\u0BBF\u0BC8\u0B95\u0B95\u0BCD\u0B95\u0BC1\u0BB3\u0BCD (7
+    \u0BAE\u0BA3\u0BBF 12 \u0BA8\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD)\r\n\u0B87\u0BB3\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BC1\u0BC8\u0BB1
+    \u0BC6\u0B9A\u0BAF\u0BCD\u0BAF \u0B95\u0BC1\u0BA3\u0BAE\u0BBE\u0B95\u0BC1\u0BAE\u0BCD."
+  locationEnglish: 'Location: Situated one finger-width above the
+
+    suprasternal
+    fossa, directly above Cumai varmam.'
+  locationTamil: "\u0BA4\u0BBE\u0BA3\u0BCD\u0BC8\u0B9F\u0BAF\u0BA9\u0BCD \u0B95\u0BC0\u0BB4\u0BC1\u0BB3\u0BCD\u0BB3\r\n\u0B95\u0BC1\u0BB4\u0BBF\u0BAF\u0BB2\u0BC1\u0BB3\u0BCD\u0BB3
+    \u0B9A\u0BC1\u0BC8\u0BAE \u0B8E\u0BA9\u0BC1\u0BAE\u0BCD \u0BB5\u0BB0\u0BCD\u0BAE\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BC1
+    \u0B92\u0BB0"
+  regionalAnatomyEnglish: "\u2022 Musculature & Fascia: Platysma, Sternal heads of\r\nsternocleidomastoid,
+    Sternothyroid; Pretracheal\r\nfascia\r\n\u2022 Innervation: Anterior branch of
+    supraclavicular\r\nnerve, Anterior cutaneous branches of T1 spinal\r\nnerve,
+    Inferior cervical sympathetic cardiac nerves,\r\nVagus nerve (CN X)\r\n\u2022
+    Vasculature: Internal thoracic artery & vein,\r\nBrachiocephalic artery & vein,
+    Inferior thyroid vein,\r\nCommon carotid arteries, Internal jugular vein"
+  regionalAnatomyTamil: "\u2022 \u0BA4\u0BC8\u0B9A\u0B95\u0BB3\u0BCD & \u0BA4\u0BC8\u0B9A\u0BA8\u0BBE\u0BB0\u0BCD
+    \u0B89\u0BC8\u0BB1: \u0BAA\u0BB3\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF\u0BB8\u0BCD\u0BAE\u0BBE\r\n\u0BA4\u0BC8\u0B9A,
+    \u0BB8\u0BCD\u0BC6\u0B9F\u0BB0\u0BCD\u0BC7\u0BA9\u0BBE\u0B95\u0BC8\u0BB3\u0BC7\u0B9F\u0BBE\u0BAE\u0BBE\u0BB8\u0BCD\u0B9F\u0BBE\u0BAF\u0BCD\u0B9F\u0BC1\r\n\u0BAE\u0BBE\u0BB0\u0BCD\u0BC6\u0BAA\u0BB2\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1\u0BA4\u0BCD
+    \u0BA4\u0BC8\u0BB2\u0BAA\u0BCD\u0BAA\u0B95\u0BC1\u0BA4\u0B95\u0BB3\u0BCD,\r\n\u0BB8\u0BCD\u0BC6\u0B9F\u0BB0\u0BCD\u0BC7\u0BA9\u0BBE\u0BC8\u0BA4\u0BB0\u0BBE\u0BAF\u0BCD\u0B9F\u0BC1
+    \u0BA4\u0BC8\u0B9A; \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BB4\u0BBE\u0BAF\u0BA9\u0BCD\r\n\u0BAE\u0BC1\u0BA9\u0BCD\u0BAA\u0BC1\u0BB1\u0BA4\u0BCD
+    \u0BA4\u0BC8\u0B9A\u0BA8\u0BBE\u0BB0\u0BCD \u0B89\u0BC8\u0BB1\r\n\u2022 \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD:
+    \u0B95\u0BBE\u0BC8\u0BB0\u0BC6\u0BAF\u0BB2\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1 \u0BC7\u0BAE\u0BB1\u0BCD\u0BAA\u0BC1\u0BB1
+    \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BA9\u0BCD\r\n\u0BAE\u0BC1\u0BA9\u0BCD\u0B95\u0BC8\u0BB3,
+    T1 \u0BAE\u0BC1\u0BA4\u0BC1\u0B95\u0BC1\u0BA4\u0BCD\u0BA4\u0BA3\u0BCD\u0B9F\u0BC1
+    \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BA9\u0BCD \u0BAE\u0BC1\u0BA9\u0BCD\u0BAA\u0BC1\u0BB1\u0BA4\u0BCD\r\n\u0BC7\u0BA4\u0BBE\u0BB2\u0BCD
+    \u0B95\u0BC8\u0BB3\u0B95\u0BB3\u0BCD, \u0B95\u0BC0\u0BB4\u0BCD\u0B95\u0BCD \u0B95\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1
+    \u0BAA\u0BB0\u0BBF\u0BB5\u0BC1 \u0B87\u0BA4\u0BAF\r\n\u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD,
+    \u0BC7\u0BB5\u0B95\u0BB8\u0BCD \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1 (X)\r\n\u2022
+    \u0B87\u0BB0\u0BA4\u0BCD\u0BA4 \u0BA8\u0BBE\u0BB3\u0B99\u0BCD\u0B95\u0BB3\u0BCD:
+    \u0B89\u0B9F\u0BCD\u0BAA\u0BC1\u0BB1 \u0BAE\u0BBE\u0BB0\u0BCD\u0BAA\u0BC1\u0BA4\u0BCD
+    \u0BA4\u0BAE\u0BA9\u0BBF &\r\n\u0B9A\u0BC8\u0BB0, \u0BAA\u0BB0\u0BBE\u0B95\u0BCD\u0B95\u0BC7\u0BAF\u0BBE\u0BC6\u0B9A\u0BAA\u0BBE\u0BB2\u0BBF\u0B95\u0BCD
+    \u0BA4\u0BAE\u0BA9\u0BBF & \u0B9A\u0BC8\u0BB0,\r\n\u0B95\u0BC0\u0BB4\u0BCD\u0BA4\u0BCD
+    \u0BC8\u0BA4\u0BB0\u0BBE\u0BAF\u0BCD\u0B9F\u0BC1 \u0B9A\u0BC8\u0BB0, \u0BC6\u0BAA\u0BBE\u0BA4\u0BC1\u0B95\u0BCD
+    \u0B95\u0BC7\u0BB0\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF\u0B9F\u0BCD\r\n\u0BA4\u0BAE\u0BA9\u0BBF\u0B95\u0BB3\u0BCD,
+    \u0B89\u0B9F\u0BCD\u0BAA\u0BC1\u0BB1 \u0B9C\u0BC1\u0B95\u0BC1\u0BB2\u0BBE\u0BB0\u0BCD
+    \u0B9A\u0BC8\u0BB0"
+  clinicalManifestationsEnglish: "Involuntary body\r\nmovements \u2022 Closure of
+    the eyes \u2022 Nasal discharge \u2022\r\nDarkening of facial complexion \u2022
+    Sweating"
+  clinicalManifestationsTamil: "\u0B89\u0B9F\u0BB2\u0BCD \u0BA4\u0BC1\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4\u0BB2\u0BCD
+    \u2022 \u0B95\u0BA3\u0BCD\u0B95\u0BB3\u0BCD\r\n\u0BAE\u0BC2\u0B9F\u0BC1\u0BA4\u0BB2\u0BCD
+    \u2022 \u0BAE\u0BC2\u0B95\u0BCD\u0B95\u0BB2\u0BCD \u0BA8\u0BC0\u0BB0\u0BCD \u0BB5\u0B9F\u0BBF\u0BA4\u0BB2\u0BCD
+    \u2022 \u0BAE\u0BC1\u0B95\u0BAE\u0BCD \u0B95\u0BB1\u0BC1\u0BA4\u0BCD\u0BA4\u0BB2\u0BCD
+    \u2022\r\n\u0BB5\u0BAF\u0BB0\u0BCD\u0BC8\u0BB5 \u0B89\u0BA3\u0BCD\u0B9F\u0BBE\u0BA4\u0BB2"
+  complicationsEnglish: 
+  complicationsTamil: 
+  anatomyReferenceSprite: {fileID: 21300000, guid: 5cf7b01d9bf6f3140a6ecb966cf2e740, type: 3}
+  audioEnglish: {fileID: 8300000, guid: e471ac05bb9e1154cb25fc7771c227a2, type: 3}
+  audioTamil: {fileID: 8300000, guid: 929a8e621ee56b24cb30fd6be0e01d97, type: 3}
