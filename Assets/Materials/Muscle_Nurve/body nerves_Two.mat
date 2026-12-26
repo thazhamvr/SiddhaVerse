@@ -99,7 +99,7 @@ Material:
     m_Floats:
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _AmbientBoost: 0.55
+    - _AmbientBoost: 1.5
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
@@ -109,7 +109,7 @@ Material:
     - _Cutoff: 0.5
     - _CutoutEnabled: 0
     - _CutoutFeather: 0.015
-    - _CutoutRadius: 0.09
+    - _CutoutRadius: 0.045
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -136,7 +136,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CutoutCenter: {r: -0.4617, g: 0.9829, b: -0.0173, a: 1}
+    - _CutoutCenter: {r: -0.9573, g: 1.0086, b: -0.016, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _RimColor: {r: 0.14999998, g: 0.85, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

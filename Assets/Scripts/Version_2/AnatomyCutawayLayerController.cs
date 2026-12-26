@@ -5,9 +5,9 @@ public class AnatomyCutawayLayerController : MonoBehaviour
 {
     public enum LayerViewMode
     {
-        AllThreeCutaway, // Skin & Muscle remain visible with a spherical cutaway window at the Varmam point
+        AllThreeCutaway, // Stepped cutaway: Skin (larger hole) -> Muscle (smaller hole) -> Skeleton
         SkinOnly,        // Full Skin visible (no hole)
-        MuscleAndNerves, // Skin hidden; Muscle & Nerves visible (with optional cutaway window)
+        MuscleAndNerves, // Skin & Skeleton hidden; full Muscle & Nerves visible
         SkeletonOnly     // Skin & Muscle hidden; Skeleton fully visible
     }
 
@@ -16,15 +16,20 @@ public class AnatomyCutawayLayerController : MonoBehaviour
     public GameObject muscleAndNervesLayerObject;
     public GameObject skeletonLayerObject;
 
-    [Header("Materials Using Custom/SkinCutaway_URP")]
-    [Tooltip("Assign both the Skin material and Muscle & Nerves material here (both must use Custom/SkinCutaway_URP).")]
-    public List<Material> cutawayMaterials = new List<Material>();
+    [Header("Separate Material Lists (Custom/SkinCutaway_URP)")]
+    public List<Material> skinCutawayMaterials = new List<Material>();
+    public List<Material> muscleCutawayMaterials = new List<Material>();
 
-    [Header("Spherical Cutaway Settings")]
-    public float cutoutRadius = 0.09f;
+    [Header("Stepped Cutaway Settings (All Three Mode)")]
+    [Tooltip("Outer hole radius for Skin.")]
+    public float skinCutoutRadius = 0.09f;
+    [Tooltip("Inner hole radius for Muscle & Nerves (keep smaller than Skin so a ring of muscle shows).")]
+    public float muscleCutoutRadius = 0.045f;
     public float cutoutFeather = 0.015f;
-    [Tooltip("If true, Muscle & Nerves mode also cuts a sphere around the Varmam point so deep points/bones show through.")]
-    public bool cutawayInMuscleMode = true;
+
+    [Header("Muscle & Nerves Standalone Mode")]
+    [Tooltip("Leave false so Muscle & Nerves shows solid without exposing the skeleton.")]
+    public bool showSkeletonInMuscleMode = false;
 
     private Transform activeTarget;
     private LayerViewMode currentMode = LayerViewMode.AllThreeCutaway;
@@ -36,7 +41,6 @@ public class AnatomyCutawayLayerController : MonoBehaviour
 
     void Start()
     {
-        // Start in All Three mode with the spherical cutaway active
         ShowAllThreeCutaway();
     }
 
@@ -45,11 +49,21 @@ public class AnatomyCutawayLayerController : MonoBehaviour
         if (activeTarget == null) return;
 
         Vector3 worldPos = activeTarget.position;
-        foreach (Material mat in cutawayMaterials)
+        Vector4 center = new Vector4(worldPos.x, worldPos.y, worldPos.z, 1f);
+
+        foreach (Material mat in skinCutawayMaterials)
         {
             if (mat == null) continue;
-            mat.SetVector(CutoutCenterID, new Vector4(worldPos.x, worldPos.y, worldPos.z, 1f));
-            mat.SetFloat(CutoutRadiusID, cutoutRadius);
+            mat.SetVector(CutoutCenterID, center);
+            mat.SetFloat(CutoutRadiusID, skinCutoutRadius);
+            mat.SetFloat(CutoutFeatherID, cutoutFeather);
+        }
+
+        foreach (Material mat in muscleCutawayMaterials)
+        {
+            if (mat == null) continue;
+            mat.SetVector(CutoutCenterID, center);
+            mat.SetFloat(CutoutRadiusID, muscleCutoutRadius);
             mat.SetFloat(CutoutFeatherID, cutoutFeather);
         }
     }
@@ -57,15 +71,16 @@ public class AnatomyCutawayLayerController : MonoBehaviour
     public void SetActiveVarmamTarget(Transform target)
     {
         activeTarget = target;
-        if (activeTarget != null)
-        {
-            Vector3 worldPos = activeTarget.position;
-            foreach (Material mat in cutawayMaterials)
-            {
-                if (mat == null) continue;
-                mat.SetVector(CutoutCenterID, new Vector4(worldPos.x, worldPos.y, worldPos.z, 1f));
-            }
-        }
+        if (activeTarget == null) return;
+
+        Vector3 worldPos = activeTarget.position;
+        Vector4 center = new Vector4(worldPos.x, worldPos.y, worldPos.z, 1f);
+
+        foreach (Material mat in skinCutawayMaterials)
+            if (mat != null) mat.SetVector(CutoutCenterID, center);
+
+        foreach (Material mat in muscleCutawayMaterials)
+            if (mat != null) mat.SetVector(CutoutCenterID, center);
     }
 
     // --- UI BUTTON METHODS ---
@@ -73,28 +88,28 @@ public class AnatomyCutawayLayerController : MonoBehaviour
     {
         currentMode = LayerViewMode.SkinOnly;
         SetLayerObjects(skin: true, muscle: false, skeleton: false);
-        SetCutawayActive(false);
+        SetCutawayActive(skinEnabled: false, muscleEnabled: false);
     }
 
     public void ShowMuscleAndNerves()
     {
         currentMode = LayerViewMode.MuscleAndNerves;
-        SetLayerObjects(skin: false, muscle: true, skeleton: true);
-        SetCutawayActive(cutawayInMuscleMode);
+        SetLayerObjects(skin: false, muscle: true, skeleton: showSkeletonInMuscleMode);
+        SetCutawayActive(skinEnabled: false, muscleEnabled: showSkeletonInMuscleMode);
     }
 
     public void ShowSkeletonOnly()
     {
         currentMode = LayerViewMode.SkeletonOnly;
         SetLayerObjects(skin: false, muscle: false, skeleton: true);
-        SetCutawayActive(false);
+        SetCutawayActive(skinEnabled: false, muscleEnabled: false);
     }
 
     public void ShowAllThreeCutaway()
     {
         currentMode = LayerViewMode.AllThreeCutaway;
         SetLayerObjects(skin: true, muscle: true, skeleton: true);
-        SetCutawayActive(true);
+        SetCutawayActive(skinEnabled: true, muscleEnabled: true);
     }
 
     private void SetLayerObjects(bool skin, bool muscle, bool skeleton)
@@ -104,24 +119,34 @@ public class AnatomyCutawayLayerController : MonoBehaviour
         if (skeletonLayerObject != null) skeletonLayerObject.SetActive(skeleton);
     }
 
-    private void SetCutawayActive(bool enabled)
+    private void SetCutawayActive(bool skinEnabled, bool muscleEnabled)
     {
-        float flag = (enabled && activeTarget != null) ? 1f : 0f;
-        foreach (Material mat in cutawayMaterials)
+        float skinFlag = (skinEnabled && activeTarget != null) ? 1f : 0f;
+        float muscleFlag = (muscleEnabled && activeTarget != null) ? 1f : 0f;
+
+        foreach (Material mat in skinCutawayMaterials)
         {
             if (mat == null) continue;
-            mat.SetFloat(CutoutEnabledID, flag);
-            mat.SetFloat(CutoutRadiusID, cutoutRadius);
+            mat.SetFloat(CutoutEnabledID, skinFlag);
+            mat.SetFloat(CutoutRadiusID, skinCutoutRadius);
+            mat.SetFloat(CutoutFeatherID, cutoutFeather);
+        }
+
+        foreach (Material mat in muscleCutawayMaterials)
+        {
+            if (mat == null) continue;
+            mat.SetFloat(CutoutEnabledID, muscleFlag);
+            mat.SetFloat(CutoutRadiusID, muscleCutoutRadius);
             mat.SetFloat(CutoutFeatherID, cutoutFeather);
         }
     }
 
     void OnDisable()
     {
-        // Reset material cutout in Editor when exiting Play Mode
-        foreach (Material mat in cutawayMaterials)
-        {
+        foreach (Material mat in skinCutawayMaterials)
             if (mat != null) mat.SetFloat(CutoutEnabledID, 0f);
-        }
+
+        foreach (Material mat in muscleCutawayMaterials)
+            if (mat != null) mat.SetFloat(CutoutEnabledID, 0f);
     }
 }
