@@ -86,6 +86,6 @@ MonoBehaviour:
     \u0B85\u0BC8\u0B9F\u0BAA\u0B9F\u0BC1\u0BA4\u0BB2\u0BCD \u2022 \u0B95\u0BAA\u0BAE\u0BCD
     \u0BB5\u0BB2\u0BC1\u0BA4\u0BCD\u0BA4\u0BBE\u0BB2\u0BCD \u0B92\u0BB0\u0BC1\r\n\u0BAE\u0BA3\u0BCD\u0B9F\u0BB2\u0BA4\u0BCD\u0BA4\u0BB2\u0BCD
     \u0BAE\u0BB0\u0BA3\u0BAE\u0BCD \u0B8F\u0BB1\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE"
-  anatomyReferenceSprite: {fileID: 0}
-  audioEnglish: {fileID: 0}
-  audioTamil: {fileID: 0}
+  anatomyReferenceSprite: {fileID: 21300000, guid: 4e0f3bcb000b9a4498bc5a652f9414fa, type: 3}
+  audioEnglish: {fileID: 8300000, guid: 58866e5acd12a9447bbe9e5355483396, type: 3}
+  audioTamil: {fileID: 8300000, guid: f283b3895098f9b47a0eb3930b8cb1ab, type: 3}

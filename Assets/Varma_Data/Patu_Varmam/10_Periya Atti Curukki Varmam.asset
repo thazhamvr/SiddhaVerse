@@ -77,6 +77,6 @@ MonoBehaviour:
     \u0BAE\u0BB0\u0BA3\u0BAE\u0BCD\r\n\u0B8F\u0BB1\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE"
   complicationsEnglish: 
   complicationsTamil: 
-  anatomyReferenceSprite: {fileID: 0}
-  audioEnglish: {fileID: 0}
-  audioTamil: {fileID: 0}
+  anatomyReferenceSprite: {fileID: 21300000, guid: 052a3c7b9af8a5d4fb5218d82de305f5, type: 3}
+  audioEnglish: {fileID: 8300000, guid: 94cb802ab019fe14f8c763bf56bee72e, type: 3}
+  audioTamil: {fileID: 8300000, guid: c5010947ebb975a489bd566aea77b6d3, type: 3}

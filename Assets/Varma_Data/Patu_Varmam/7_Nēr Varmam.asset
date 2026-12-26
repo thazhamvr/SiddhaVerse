@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: "7_N\u0113r Varmam"
   m_EditorClassIdentifier: 
   pointNameEnglish: " 07. N\u0113r Varmam (Synonym: K\u016Bmpu Varmam)"
-  pointNameTamil: 
+  pointNameTamil: " 07. \u0BC7\u0BA8\u0BB0\u0BCD \u0BB5\u0BB0\u0BCD\u0BAE\u0BAE\u0BCD
+    (\u0BC7\u0BB5\u0BB1\u0BC1 \u0BC6\u0BAA\u0BAF\u0BB0\u0BCD: \u0B95\u0BC2\u0BAE\u0BCD\u0BAA\u0BC1
+    \u0BB5\u0BB0\u0BCD\u0BAE\u0BAE\u0BCD)"
   subtitleEnglish: 
   subtitleTamil: 
   descriptionEnglish: " Etymology: Derived from the Tamil word \u2018n\u0113r\u2019,\r\nmeaning
@@ -84,6 +86,6 @@ MonoBehaviour:
     \u0BAE\u0BB0\u0BA3\u0BAE\u0BCD \u0BB5\u0BB0\u0BC1\u0BAE"
   complicationsEnglish: 
   complicationsTamil: 
-  anatomyReferenceSprite: {fileID: 0}
-  audioEnglish: {fileID: 0}
-  audioTamil: {fileID: 0}
+  anatomyReferenceSprite: {fileID: 21300000, guid: 771fb07e61bc3f34c8f670492529eb6f, type: 3}
+  audioEnglish: {fileID: 8300000, guid: 9ea5b0f214241fe4a985291318d2335c, type: 3}
+  audioTamil: {fileID: 8300000, guid: 1fe18cc95d749ac42aa22447ef090fa7, type: 3}
